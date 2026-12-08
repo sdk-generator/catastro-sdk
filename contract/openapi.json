@@ -976,10 +976,16 @@
                 }
               },
               "lerr": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/Error"
-                }
+                "type": "object",
+                "properties": {
+                  "err": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  }
+                },
+                "required": ["err"]
               }
             }
           }
