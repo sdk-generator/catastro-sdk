@@ -16,10 +16,10 @@ final class ObtenerMunicipiosCodigos extends \CatastroSDK\Client
     /**
      * Municipalities of a province, by codes
      */
-    public function get(?\CatastroSDK\GetParams\ObtenerMunicipiosCodigos $params = null): mixed
+    public function get(?\CatastroSDK\Params\Query\ObtenerMunicipiosCodigos\Get $query = null): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

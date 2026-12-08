@@ -10,8 +10,8 @@ final class ConsultaDNPLOC extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Non-protected data of a property by location
      */
-    public static function get(\CatastroSDK\GetParams\ConsultaDNPLOC $params): mixed
+    public static function get(?\CatastroSDK\Params\Query\ConsultaDNPLOC\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ConsultaDNPLOC::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ConsultaDNPLOC::class)->get($query);
     }
 }

@@ -10,8 +10,8 @@ final class ObtenerMunicipiosCodigos extends \CatastroSDK\CatastroOVCCallejeroSD
     /**
      * Municipalities of a province, by codes
      */
-    public static function get(?\CatastroSDK\GetParams\ObtenerMunicipiosCodigos $params = null): mixed
+    public static function get(?\CatastroSDK\Params\Query\ObtenerMunicipiosCodigos\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ObtenerMunicipiosCodigos::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ObtenerMunicipiosCodigos::class)->get($query);
     }
 }

@@ -16,10 +16,10 @@ final class ConsultaDNPRCCodigos extends \CatastroSDK\Client
     /**
      * Non-protected data of a property by cadastral reference, by codes
      */
-    public function get(?\CatastroSDK\GetParams\ConsultaDNPRCCodigos $params = null): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaDNPRCCodigos\Get $query = null): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

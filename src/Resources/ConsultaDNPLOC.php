@@ -15,10 +15,13 @@ final class ConsultaDNPLOC extends \CatastroSDK\Client
     /**
      * Non-protected data of a property by location
      */
-    public function get(\CatastroSDK\GetParams\ConsultaDNPLOC $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaDNPLOC\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

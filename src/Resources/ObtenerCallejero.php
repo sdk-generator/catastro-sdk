@@ -15,10 +15,13 @@ final class ObtenerCallejero extends \CatastroSDK\Client
     /**
      * Streets of a municipality
      */
-    public function get(\CatastroSDK\GetParams\ObtenerCallejero $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ObtenerCallejero\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

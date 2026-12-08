@@ -16,10 +16,13 @@ final class ConsultaRCCOORDistancia extends \CatastroSDK\Client
     /**
      * Cadastral references near some coordinates
      */
-    public function get(\CatastroSDK\GetParams\ConsultaRCCOORDistancia $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaRCCOORDistancia\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

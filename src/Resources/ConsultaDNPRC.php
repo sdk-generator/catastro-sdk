@@ -12,10 +12,13 @@ final class ConsultaDNPRC extends \CatastroSDK\Client
         'responseType' => '\\CatastroSDK\\DTOs\\DnprcResponse',
     ];
 
-    public function get(\CatastroSDK\GetParams\ConsultaDNPRC $params): \CatastroSDK\DTOs\DnprcResponse
+    public function get(?\CatastroSDK\Params\Query\ConsultaDNPRC\Get $query = null): \CatastroSDK\DTOs\DnprcResponse
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CatastroSDK\DTOs\DnprcResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace CatastroSDK\GetParams;
+namespace CatastroSDK\Params\Query\ConsultaRCCOORDistancia;
 
-final class ConsultaRCCOORDistancia extends \SDKGenerator\Runtime\DTO
+final class Get extends \SDKGenerator\Runtime\QueryParams
 {
     public const array REQUIRED_FIELDS = [
         'CoorX',
@@ -12,16 +12,22 @@ final class ConsultaRCCOORDistancia extends \SDKGenerator\Runtime\DTO
         'SRS',
     ];
     public const array OPERATION_FIELDS = [
-        'path' => [],
         'query' => [
             'CoorX' => 'CoorX',
             'CoorY' => 'CoorY',
             'SRS' => 'SRS',
         ],
-        'header' => [],
     ];
 
     public string $CoorX;
     public string $CoorY;
     public string $SRS;
+
+    public function __construct(string $CoorX, string $CoorY, string $SRS)
+    {
+        $this->CoorX = $CoorX;
+        $this->CoorY = $CoorY;
+        $this->SRS = $SRS;
+        $this->validateLevel('request');
+    }
 }

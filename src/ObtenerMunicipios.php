@@ -7,8 +7,8 @@ namespace CatastroSDK;
 final class ObtenerMunicipios extends \CatastroSDK\CatastroOVCCallejeroSDK
 {
     /** GET /ObtenerMunicipios [operationId: obtenerMunicipios] */
-    public static function get(\CatastroSDK\GetParams\ObtenerMunicipios $params): \CatastroSDK\DTOs\MunicipiosResponse
+    public static function get(?\CatastroSDK\Params\Query\ObtenerMunicipios\Get $query = null): \CatastroSDK\DTOs\MunicipiosResponse
     {
-        return self::client()->resource(\CatastroSDK\Resources\ObtenerMunicipios::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ObtenerMunicipios::class)->get($query);
     }
 }
