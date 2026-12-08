@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace CatastroSDK\GetParams;
+namespace CatastroSDK\Params\Query\ConsultaDNPPP;
 
-final class ConsultaDNPPP extends \SDKGenerator\Runtime\DTO
+final class Get extends \SDKGenerator\Runtime\QueryParams
 {
     public const array REQUIRED_FIELDS = [
         'Municipio',
@@ -13,18 +13,25 @@ final class ConsultaDNPPP extends \SDKGenerator\Runtime\DTO
         'Provincia',
     ];
     public const array OPERATION_FIELDS = [
-        'path' => [],
         'query' => [
             'Municipio' => 'Municipio',
             'Parcela' => 'Parcela',
             'Poligono' => 'Poligono',
             'Provincia' => 'Provincia',
         ],
-        'header' => [],
     ];
 
     public string $Municipio;
     public string $Parcela;
     public string $Poligono;
     public string $Provincia;
+
+    public function __construct(string $Municipio, string $Parcela, string $Poligono, string $Provincia)
+    {
+        $this->Municipio = $Municipio;
+        $this->Parcela = $Parcela;
+        $this->Poligono = $Poligono;
+        $this->Provincia = $Provincia;
+        $this->validateLevel('request');
+    }
 }

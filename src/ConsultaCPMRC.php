@@ -10,8 +10,8 @@ final class ConsultaCPMRC extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Coordinates of a cadastral reference
      */
-    public static function get(\CatastroSDK\GetParams\ConsultaCPMRC $params): mixed
+    public static function get(?\CatastroSDK\Params\Query\ConsultaCPMRC\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ConsultaCPMRC::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ConsultaCPMRC::class)->get($query);
     }
 }

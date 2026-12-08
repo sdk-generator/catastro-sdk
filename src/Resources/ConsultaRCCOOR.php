@@ -16,10 +16,13 @@ final class ConsultaRCCOOR extends \CatastroSDK\Client
     /**
      * Cadastral reference at some coordinates
      */
-    public function get(\CatastroSDK\GetParams\ConsultaRCCOOR $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaRCCOOR\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

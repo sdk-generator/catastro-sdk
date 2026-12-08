@@ -16,10 +16,13 @@ final class ConsultaCPMRC extends \CatastroSDK\Client
     /**
      * Coordinates of a cadastral reference
      */
-    public function get(\CatastroSDK\GetParams\ConsultaCPMRC $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaCPMRC\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

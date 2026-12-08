@@ -15,10 +15,13 @@ final class ObtenerNumerero extends \CatastroSDK\Client
     /**
      * Street numbers of a street
      */
-    public function get(\CatastroSDK\GetParams\ObtenerNumerero $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ObtenerNumerero\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -10,8 +10,8 @@ final class ObtenerNumereroCodigos extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Street numbers of a street, by codes
      */
-    public static function get(?\CatastroSDK\GetParams\ObtenerNumereroCodigos $params = null): mixed
+    public static function get(?\CatastroSDK\Params\Query\ObtenerNumereroCodigos\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ObtenerNumereroCodigos::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ObtenerNumereroCodigos::class)->get($query);
     }
 }

@@ -10,8 +10,8 @@ final class ConsultaDNPPP extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Non-protected data of a property by polygon and parcel
      */
-    public static function get(\CatastroSDK\GetParams\ConsultaDNPPP $params): mixed
+    public static function get(?\CatastroSDK\Params\Query\ConsultaDNPPP\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ConsultaDNPPP::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ConsultaDNPPP::class)->get($query);
     }
 }

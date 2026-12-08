@@ -15,10 +15,13 @@ final class ConsultaDNPPP extends \CatastroSDK\Client
     /**
      * Non-protected data of a property by polygon and parcel
      */
-    public function get(\CatastroSDK\GetParams\ConsultaDNPPP $params): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaDNPPP\Get $query = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

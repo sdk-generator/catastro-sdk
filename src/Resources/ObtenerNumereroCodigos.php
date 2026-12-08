@@ -16,10 +16,10 @@ final class ObtenerNumereroCodigos extends \CatastroSDK\Client
     /**
      * Street numbers of a street, by codes
      */
-    public function get(?\CatastroSDK\GetParams\ObtenerNumereroCodigos $params = null): mixed
+    public function get(?\CatastroSDK\Params\Query\ObtenerNumereroCodigos\Get $query = null): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

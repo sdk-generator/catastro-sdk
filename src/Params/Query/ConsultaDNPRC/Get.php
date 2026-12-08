@@ -2,23 +2,17 @@
 
 declare(strict_types=1);
 
-namespace CatastroSDK\GetParams;
+namespace CatastroSDK\Params\Query\ConsultaDNPRC;
 
-final class ConsultaCPMRC extends \SDKGenerator\Runtime\DTO
+final class Get extends \SDKGenerator\Runtime\QueryParams
 {
     public const array REQUIRED_FIELDS = [
         'RefCat',
-        'SRS',
     ];
     public const array OPERATION_FIELDS = [
-        'path' => [],
         'query' => [
-            'Municipio' => 'Municipio',
-            'Provincia' => 'Provincia',
             'RefCat' => 'RefCat',
-            'SRS' => 'SRS',
         ],
-        'header' => [],
     ];
 
     protected const array VALIDATION = [
@@ -27,13 +21,16 @@ final class ConsultaCPMRC extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public ?string $Municipio;
-    public ?string $Provincia;
     public string $RefCat {
         set {
             $this->assigning('RefCat', $value);
             $this->RefCat = $value;
         }
     }
-    public string $SRS;
+
+    public function __construct(string $RefCat)
+    {
+        $this->RefCat = $RefCat;
+        $this->validateLevel('request');
+    }
 }

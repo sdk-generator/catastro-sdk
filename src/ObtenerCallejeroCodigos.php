@@ -10,8 +10,8 @@ final class ObtenerCallejeroCodigos extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Streets of a municipality, by codes
      */
-    public static function get(?\CatastroSDK\GetParams\ObtenerCallejeroCodigos $params = null): mixed
+    public static function get(?\CatastroSDK\Params\Query\ObtenerCallejeroCodigos\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ObtenerCallejeroCodigos::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ObtenerCallejeroCodigos::class)->get($query);
     }
 }

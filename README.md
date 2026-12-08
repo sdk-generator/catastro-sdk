@@ -35,12 +35,12 @@ composer require sdk-generator/catastro-sdk
 <?php
 use CatastroSDK\Configuration;
 use CatastroSDK\CatastroOVCCallejeroSDK;
-use CatastroSDK\GetParams\ObtenerMunicipios as MunicipiosParams;
+use CatastroSDK\Params\Query\ObtenerMunicipios\Get as MunicipiosParams;
 use CatastroSDK\ObtenerMunicipios;
 
 CatastroOVCCallejeroSDK::configure(new Configuration());
 
-$answer = ObtenerMunicipios::get(new MunicipiosParams((object) ['Provincia' => 'MADRID', 'Municipio' => 'ALCALA DE HENARES']));
+$answer = ObtenerMunicipios::get(new MunicipiosParams(Provincia: 'MADRID', Municipio: 'ALCALA DE HENARES'));
 
 foreach ($answer->consulta_municipieroResult->municipiero->muni as $municipality) {
     echo json_encode($municipality), "\n"; // the municipality name (`nm`) and its codes
@@ -91,7 +91,7 @@ try {
 ## Good to know
 
 - The service does not publish an OpenAPI file: the contract was written from its help pages and manual, and only three answers are typed (see NOTICE.md).
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

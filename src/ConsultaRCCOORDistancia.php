@@ -10,8 +10,8 @@ final class ConsultaRCCOORDistancia extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Cadastral references near some coordinates
      */
-    public static function get(\CatastroSDK\GetParams\ConsultaRCCOORDistancia $params): mixed
+    public static function get(?\CatastroSDK\Params\Query\ConsultaRCCOORDistancia\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ConsultaRCCOORDistancia::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ConsultaRCCOORDistancia::class)->get($query);
     }
 }

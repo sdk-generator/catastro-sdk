@@ -10,8 +10,8 @@ final class ConsultaRCCOOR extends \CatastroSDK\CatastroOVCCallejeroSDK
     /**
      * Cadastral reference at some coordinates
      */
-    public static function get(\CatastroSDK\GetParams\ConsultaRCCOOR $params): mixed
+    public static function get(?\CatastroSDK\Params\Query\ConsultaRCCOOR\Get $query = null): mixed
     {
-        return self::client()->resource(\CatastroSDK\Resources\ConsultaRCCOOR::class)->get($params);
+        return self::client()->resource(\CatastroSDK\Resources\ConsultaRCCOOR::class)->get($query);
     }
 }

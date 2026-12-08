@@ -12,10 +12,13 @@ final class ObtenerMunicipios extends \CatastroSDK\Client
         'responseType' => '\\CatastroSDK\\DTOs\\MunicipiosResponse',
     ];
 
-    public function get(\CatastroSDK\GetParams\ObtenerMunicipios $params): \CatastroSDK\DTOs\MunicipiosResponse
+    public function get(?\CatastroSDK\Params\Query\ObtenerMunicipios\Get $query = null): \CatastroSDK\DTOs\MunicipiosResponse
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \CatastroSDK\DTOs\MunicipiosResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

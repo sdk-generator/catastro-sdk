@@ -16,10 +16,10 @@ final class ConsultaDNPLOCCodigos extends \CatastroSDK\Client
     /**
      * Non-protected data of a property by location, by codes
      */
-    public function get(?\CatastroSDK\GetParams\ConsultaDNPLOCCodigos $params = null): mixed
+    public function get(?\CatastroSDK\Params\Query\ConsultaDNPLOCCodigos\Get $query = null): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }
