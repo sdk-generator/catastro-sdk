@@ -6,5 +6,5 @@ namespace CatastroSDK\DTOs\ProvinciasResponse\ConsultaProvincieroResult;
 
 final class ProvincieroDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \CatastroSDK\Collections\ProvinciasResponse\ConsultaProvincieroResult\Provinciero\ProvCollection $prov;
+    public \CatastroSDK\Collections\ProvinciasResponse\ConsultaProvincieroResult\Provinciero\ProvArray $prov;
 }

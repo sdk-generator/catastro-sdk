@@ -11,13 +11,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'CoorY',
         'SRS',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CoorX' => 'CoorX',
-            'CoorY' => 'CoorY',
-            'SRS' => 'SRS',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $CoorX;
     public string $CoorY;

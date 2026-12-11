@@ -6,15 +6,7 @@ namespace CatastroSDK\Params\Query\ConsultaDNPPPCodigos;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CodigoMunicipio' => 'CodigoMunicipio',
-            'CodigoMunicipioINE' => 'CodigoMunicipioINE',
-            'CodigoProvincia' => 'CodigoProvincia',
-            'Parcela' => 'Parcela',
-            'Poligono' => 'Poligono',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $CodigoMunicipio;
     public ?string $CodigoMunicipioINE;

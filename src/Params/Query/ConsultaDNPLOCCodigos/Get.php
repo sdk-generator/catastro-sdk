@@ -6,19 +6,7 @@ namespace CatastroSDK\Params\Query\ConsultaDNPLOCCodigos;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Bloque' => 'Bloque',
-            'CodigoMunicipio' => 'CodigoMunicipio',
-            'CodigoMunicipioINE' => 'CodigoMunicipioINE',
-            'CodigoProvincia' => 'CodigoProvincia',
-            'CodigoVia' => 'CodigoVia',
-            'Escalera' => 'Escalera',
-            'Numero' => 'Numero',
-            'Planta' => 'Planta',
-            'Puerta' => 'Puerta',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $Bloque;
     public ?string $CodigoMunicipio;

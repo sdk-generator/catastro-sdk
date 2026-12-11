@@ -10,14 +10,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'RefCat',
         'SRS',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Municipio' => 'Municipio',
-            'Provincia' => 'Provincia',
-            'RefCat' => 'RefCat',
-            'SRS' => 'SRS',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'RefCat' => [
