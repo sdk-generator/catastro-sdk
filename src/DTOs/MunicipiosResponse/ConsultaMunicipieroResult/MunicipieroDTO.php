@@ -6,5 +6,5 @@ namespace CatastroSDK\DTOs\MunicipiosResponse\ConsultaMunicipieroResult;
 
 final class MunicipieroDTO extends \SDKGenerator\Runtime\DTO
 {
-    public \CatastroSDK\Collections\MunicipiosResponse\ConsultaMunicipieroResult\Municipiero\MuniCollection $muni;
+    public \CatastroSDK\Collections\MunicipiosResponse\ConsultaMunicipieroResult\Municipiero\MuniArray $muni;
 }

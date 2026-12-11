@@ -6,14 +6,7 @@ namespace CatastroSDK\Params\Query\ObtenerCallejeroCodigos;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'CodigoMunicipio' => 'CodigoMunicipio',
-            'CodigoMunicipioINE' => 'CodigoMunicipioINE',
-            'CodigoProvincia' => 'CodigoProvincia',
-            'CodigoVia' => 'CodigoVia',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $CodigoMunicipio;
     public ?string $CodigoMunicipioINE;

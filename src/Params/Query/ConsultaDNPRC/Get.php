@@ -9,11 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'RefCat',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'RefCat' => 'RefCat',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'RefCat' => [

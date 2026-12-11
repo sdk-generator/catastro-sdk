@@ -10,14 +10,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'Municipio',
         'Provincia',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'Municipio' => 'Municipio',
-            'NomVia' => 'NomVia',
-            'Provincia' => 'Provincia',
-            'TipoVia' => 'TipoVia',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $Municipio;
     public ?string $NomVia;
