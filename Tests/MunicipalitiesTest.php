@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use CatastroSDK\Client;
-use CatastroSDK\Configuration;
-use CatastroSDK\DTOs\Error;
-use CatastroSDK\Params\Query\ObtenerMunicipios\Get;
-use CatastroSDK\Resources\ObtenerMunicipios;
-use PHPUnit\Framework\TestCase;
-use SDKGenerator\Runtime\Transport\HttpResponse;
-use SDKGenerator\Runtime\Transport\TransportInterface;
+use \CatastroSDK\Api\ObtenerMunicipiosApi;
+use \CatastroSDK\DTO\{Error, MunicipiosResponse};
+use \CatastroSDK\Query\ObtenerMunicipiosQuery;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
 
 final class MunicipalitiesTest extends TestCase
 {
     public function testHydratesAMunicipalityFromTheSuccessEnvelope(): void
     {
         $body = '{"consulta_municipieroResult":{"control":{"cumun":1},"municipiero":{"muni":[{"loine":{"cp":"15","cm":"93"},"nm":"ZAS"}]}}}';
-        $result = $this->resource($body, 'ZAS')->get(new Get(Provincia: 'A CORUÑA', Municipio: 'ZAS'));
+        $result = $this->lookup('ZAS', $body);
 
         self::assertSame(1, $result->consulta_municipieroResult->control->cumun);
         self::assertSame('ZAS', $result->consulta_municipieroResult->municipiero->muni[0]->nm);
@@ -26,9 +26,8 @@ final class MunicipalitiesTest extends TestCase
 
     public function testHydratesAnErrorEnvelopeReturnedWithHttp200(): void
     {
-        $unknown = 'MUNICIPIOINEXISTENTEZZZ';
         $body = '{"consulta_municipieroResult":{"control":{"cuerr":1},"lerr":{"err":[{"cod":"7","des":"No hay coincidencias en la búsqueda de municipio"}]}}}';
-        $result = $this->resource($body, $unknown)->get(new Get(Provincia: 'A CORUÑA', Municipio: $unknown));
+        $result = $this->lookup('MUNICIPIOINEXISTENTEZZZ', $body);
         $error = $result->consulta_municipieroResult->lerr->err[0];
 
         self::assertSame(1, $result->consulta_municipieroResult->control->cuerr);
@@ -36,22 +35,23 @@ final class MunicipalitiesTest extends TestCase
         self::assertSame('7', $error->cod);
     }
 
-    private function resource(string $response, string $town): ObtenerMunicipios
+    private function lookup(string $town, string $body): MunicipiosResponse
     {
-        $configuration = new Configuration();
-        $configuration->transport = new class($response, $town) implements TransportInterface {
-            public function __construct(private string $response, private string $town) {}
+        $transport = $this->createMock(Transport::class);
+        $transport->expects(self::once())->method('send')->willReturnCallback(
+            static function (RequestInterface $request) use ($town, $body): Response {
+                self::assertSame('GET', $request->getMethod());
+                self::assertSame('/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios', $request->getUri()->getPath());
+                parse_str($request->getUri()->getQuery(), $query);
+                self::assertSame(['Municipio' => $town, 'Provincia' => 'A CORUÑA'], $query);
+                self::assertSame('', (string) $request->getBody());
+                return new Response(200, ['Content-Type' => 'application/json'], $body);
+            },
+        );
 
-            public function send(string $method, string $url, array $headers, ?string $body): HttpResponse
-            {
-                TestCase::assertSame('GET', $method);
-                TestCase::assertSame('/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/ObtenerMunicipios', parse_url($url, PHP_URL_PATH));
-                parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
-                TestCase::assertSame(['Municipio' => $this->town, 'Provincia' => 'A CORUÑA'], $query);
-                TestCase::assertNull($body);
-                return new HttpResponse(200, $this->response, ['Content-Type' => 'application/json']);
-            }
-        };
-        return Client::connect($configuration)->resource(ObtenerMunicipios::class);
+        return ObtenerMunicipiosApi::get(
+            new ObtenerMunicipiosQuery(['Provincia' => 'A CORUÑA', 'Municipio' => $town]),
+            new Connector(ObtenerMunicipiosApi::SERVERS[0]['url'], http_errors: true, transport: $transport),
+        );
     }
 }

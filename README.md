@@ -11,6 +11,10 @@ The free public services of the Sede Electrónica del Catastro (provinces, munic
 
 > Unofficial. Not affiliated with, endorsed by or supported by the Spanish Cadastre (Dirección General del Catastro). See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+See the [Runtime 4 municipality lookup](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
+
 ## Why this SDK
 
 - 16 operations across the by-name, by-code and coordinates services, each with its own server already set.

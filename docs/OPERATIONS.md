@@ -1,5 +1,29 @@
 # Catastro SDK for PHP: operations
 
+## Runtime 4 preview
+
+The cadastral service can return an error in the same HTTP 200 envelope as a successful lookup. Inspect `lerr` before reading the municipality list.
+
+```php
+use \CatastroSDK\Api\ObtenerMunicipiosApi;
+use \CatastroSDK\Query\ObtenerMunicipiosQuery;
+use \SDKRuntime\Connector;
+
+$connector = new Connector(ObtenerMunicipiosApi::SERVERS[0]['url'], http_errors: true);
+$query = new ObtenerMunicipiosQuery(['Provincia' => 'A CORUÑA', 'Municipio' => 'ZAS']);
+$result = ObtenerMunicipiosApi::get($query, $connector)->consulta_municipieroResult;
+
+if (isset($result->lerr)) {
+    echo $result->lerr->err[0]->des;
+} else {
+    echo $result->municipiero->muni[0]->nm;
+}
+```
+
+See the [generated API classes](../src/Api) and [offline tests](../Tests/MunicipalitiesTest.php).
+
+## Runtime 3 operations for 0.4.0
+
 16 operations. Each is a static method of a facade class (`CatastroSDK\...`); configure the SDK once with `CatastroOVCCallejeroSDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 `ObtenerMunicipios` can return a domain error with HTTP `200`. Read `$result->consulta_municipieroResult->lerr->err` when `lerr` is present. Use `isset()` to check for that field before accessing it.
