@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\DTO;
+namespace CatastroSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 

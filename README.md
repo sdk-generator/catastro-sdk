@@ -13,6 +13,8 @@ The free public services of the Sede Electrónica del Catastro (provinces, munic
 
 ## Runtime 4 preview
 
+Import [`MunicipiosResponse`](docs/OPERATIONS.md#dto-imports) from `CatastroSDK\DTOs`.
+
 See the [Runtime 4 municipality lookup](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
 
 ## Why this SDK

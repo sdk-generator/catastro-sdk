@@ -5,7 +5,7 @@ namespace CatastroSDK\Api;
 
 use \UnexpectedValueException;
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\DTO\DnprcResponse;
+use \CatastroSDK\DTOs\DnprcResponse;
 use \CatastroSDK\Query\ConsultaDnprcQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

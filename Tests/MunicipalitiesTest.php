@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace SdkTests;
 
 use \CatastroSDK\Api\ObtenerMunicipiosApi;
-use \CatastroSDK\DTO\{Error, MunicipiosResponse};
+use \CatastroSDK\DTOs\{Error, MunicipiosResponse};
 use \CatastroSDK\Query\ObtenerMunicipiosQuery;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\TestCase;

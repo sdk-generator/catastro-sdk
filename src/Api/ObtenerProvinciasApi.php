@@ -5,7 +5,7 @@ namespace CatastroSDK\Api;
 
 use \UnexpectedValueException;
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\DTO\ProvinciasResponse;
+use \CatastroSDK\DTOs\ProvinciasResponse;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

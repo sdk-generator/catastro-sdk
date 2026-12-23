@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\DTO;
+namespace CatastroSDK\DTOs\DnprcResponse\ConsultaDnprcResult\Bico\Bi\Idbi;
 
 use \SDKRuntime\Models\DTO;
 
-final class DnprcResponseConsultaDnprcResultBicoBiIdbiRc extends DTO
+final class Rc extends DTO
 {
     public string $car;
 

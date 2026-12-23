@@ -1,5 +1,13 @@
 # Catastro SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`MunicipiosResponse`](../src/DTOs/MunicipiosResponse.php) in this SDK.
+
+```php
+use \CatastroSDK\DTOs\MunicipiosResponse;
+```
+
 ## Runtime 4 preview
 
 The cadastral service can return an error in the same HTTP 200 envelope as a successful lookup. Inspect `lerr` before reading the municipality list.

@@ -1,14 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\DTO;
+namespace CatastroSDK\DTOs\DnprcResponse\ConsultaDnprcResult;
 
 use \CatastroSDK\Collections\DnprcResponseConsultaDnprcResultBicoLcons;
+use \CatastroSDK\DTOs\DnprcResponse\ConsultaDnprcResult\Bico\Bi;
 use \SDKRuntime\Models\DTO;
 
-final class DnprcResponseConsultaDnprcResultBico extends DTO
+final class Bico extends DTO
 {
-    public DnprcResponseConsultaDnprcResultBicoBi $bi;
+    public Bi $bi;
 
     public DnprcResponseConsultaDnprcResultBicoLcons $lcons;
 }
