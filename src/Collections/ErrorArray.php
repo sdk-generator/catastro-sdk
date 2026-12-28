@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CatastroSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\CatastroSDK\DTOs\Error> */
-final class ErrorArray extends \TypedArray\TypedArray
+use \CatastroSDK\DTOs\Error;
+use \TypedArray\TypedCollection;
+
+final class ErrorArray extends TypedCollection
 {
-    protected string $expected_type = \CatastroSDK\DTOs\Error::class;
+    protected Error $type;
 }

@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CatastroSDK\DTOs;
 
-final class MunicipiosResponse extends \SDKGenerator\Runtime\DTO
+use \CatastroSDK\DTOs\MunicipiosResponse\ConsultaMunicipieroResult;
+use \SDKRuntime\Models\DTO;
+
+final class MunicipiosResponse extends DTO
 {
-    public \CatastroSDK\DTOs\MunicipiosResponse\MunicipieroResultDTO $consulta_municipieroResult;
+    public ConsultaMunicipieroResult $consulta_municipieroResult;
 }

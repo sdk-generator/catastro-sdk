@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use CatastroSDK\Configuration;
-use CatastroSDK\CatastroOVCCallejeroSDK;
-use CatastroSDK\Params\Query\ObtenerMunicipios\Get as MunicipiosParams;
-use CatastroSDK\ObtenerMunicipios;
+use \CatastroSDK\Api\ObtenerMunicipiosApi;
+use \CatastroSDK\Query\ObtenerMunicipios\Get as MunicipalityQuery;
+use \SDKRuntime\Connector;
 
-CatastroOVCCallejeroSDK::configure(new Configuration());
+$connector = new Connector(ObtenerMunicipiosApi::SERVERS[0]['url'], http_errors: true);
 
-$answer = ObtenerMunicipios::get(new MunicipiosParams(Provincia: 'MADRID', Municipio: 'ALCALA DE HENARES'));
-
-foreach ($answer->consulta_municipieroResult->municipiero->muni as $municipality) {
-    echo json_encode($municipality), "\n"; // the municipality name (`nm`) and its codes
+$query = new MunicipalityQuery(['Provincia' => 'A CORUÑA', 'Municipio' => 'ZAS']);
+$result = ObtenerMunicipiosApi::get($query, connector: $connector)->consulta_municipieroResult;
+foreach ($result->municipiero->muni ?? [] as $town) {
+    echo $town->nm, "\n";
 }

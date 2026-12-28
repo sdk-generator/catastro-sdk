@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace CatastroSDK\DTOs;
 
-final class DnprcResponse extends \SDKGenerator\Runtime\DTO
+use \CatastroSDK\DTOs\DnprcResponse\ConsultaDnprcResult;
+use \SDKRuntime\Models\DTO;
+
+final class DnprcResponse extends DTO
 {
-    public \CatastroSDK\DTOs\DnprcResponse\DnprcResultDTO $consulta_dnprcResult;
+    public ConsultaDnprcResult $consulta_dnprcResult;
 }
