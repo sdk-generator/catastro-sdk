@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\ObtenerCallejeroQuery;
+use \CatastroSDK\Query\ObtenerCallejero\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ObtenerCallejeroApi extends CatastroSDK
 {
     public static function get(
-        ObtenerCallejeroQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): mixed {
         return self::call(

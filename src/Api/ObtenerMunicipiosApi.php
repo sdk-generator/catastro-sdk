@@ -6,14 +6,14 @@ namespace CatastroSDK\Api;
 use \UnexpectedValueException;
 use \CatastroSDK\CatastroSDK;
 use \CatastroSDK\DTOs\MunicipiosResponse;
-use \CatastroSDK\Query\ObtenerMunicipiosQuery;
+use \CatastroSDK\Query\ObtenerMunicipios\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ObtenerMunicipiosApi extends CatastroSDK
 {
     public static function get(
-        ObtenerMunicipiosQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): MunicipiosResponse {
         return self::call(

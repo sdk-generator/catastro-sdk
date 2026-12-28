@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\CoorXCoorYSRSQuery;
+use \CatastroSDK\Query\ConsultaRCCOOR\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ConsultaRCCOORApi extends CatastroSDK
 {
     public static function get(
-        CoorXCoorYSRSQuery $query,
+        Get $query,
         ?Connector $connector = null,
         string|int|null $server = 'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json',
     ): mixed {

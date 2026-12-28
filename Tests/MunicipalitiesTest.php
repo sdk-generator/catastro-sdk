@@ -6,7 +6,7 @@ namespace SdkTests;
 
 use \CatastroSDK\Api\ObtenerMunicipiosApi;
 use \CatastroSDK\DTOs\{Error, MunicipiosResponse};
-use \CatastroSDK\Query\ObtenerMunicipiosQuery;
+use \CatastroSDK\Query\ObtenerMunicipios\Get as ObtenerMunicipiosQuery;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\TestCase;
 use \Psr\Http\Message\RequestInterface;

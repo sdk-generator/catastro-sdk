@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\ObtenerMunicipiosCodigosQuery;
+use \CatastroSDK\Query\ObtenerMunicipiosCodigos\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ObtenerMunicipiosCodigosApi extends CatastroSDK
 {
     public static function get(
-        ?ObtenerMunicipiosCodigosQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejeroCodigos.svc/json',
     ): mixed {

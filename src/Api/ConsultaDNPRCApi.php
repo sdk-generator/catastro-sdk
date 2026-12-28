@@ -6,14 +6,14 @@ namespace CatastroSDK\Api;
 use \UnexpectedValueException;
 use \CatastroSDK\CatastroSDK;
 use \CatastroSDK\DTOs\DnprcResponse;
-use \CatastroSDK\Query\ConsultaDnprcQuery;
+use \CatastroSDK\Query\ConsultaDNPRC\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ConsultaDNPRCApi extends CatastroSDK
 {
     public static function get(
-        ConsultaDnprcQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): DnprcResponse {
         return self::call(

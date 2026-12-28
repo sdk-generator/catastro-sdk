@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\Query;
+namespace CatastroSDK\Query\ConsultaDNPLOCCodigos;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class ConsultaDnplocCodigosQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $Bloque;
 

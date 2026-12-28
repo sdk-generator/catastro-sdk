@@ -14,7 +14,7 @@ The cadastral service can return an error in the same HTTP 200 envelope as a suc
 
 ```php
 use \CatastroSDK\Api\ObtenerMunicipiosApi;
-use \CatastroSDK\Query\ObtenerMunicipiosQuery;
+use \CatastroSDK\Query\ObtenerMunicipios\Get as ObtenerMunicipiosQuery;
 use \SDKRuntime\Connector;
 
 $connector = new Connector(ObtenerMunicipiosApi::SERVERS[0]['url'], http_errors: true);

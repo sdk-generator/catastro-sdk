@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\Query;
+namespace CatastroSDK\Query\ConsultaDNPRCCodigos;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class ObtenerNumereroCodigosQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $CodigoMunicipio;
 
@@ -13,7 +13,5 @@ final class ObtenerNumereroCodigosQuery extends QueryParams
 
     public string $CodigoProvincia;
 
-    public string $CodigoVia;
-
-    public string $Numero;
+    public string $RefCat;
 }

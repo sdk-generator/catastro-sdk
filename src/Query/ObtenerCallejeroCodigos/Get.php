@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\Query;
+namespace CatastroSDK\Query\ObtenerCallejeroCodigos;
 
 use \SDKRuntime\Request\QueryParams;
 
-final class ObtenerCallejeroCodigosQuery extends QueryParams
+final class Get extends QueryParams
 {
     public string $CodigoMunicipio;
 

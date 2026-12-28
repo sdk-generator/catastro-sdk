@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace CatastroSDK\Query;
+namespace CatastroSDK\Query\ConsultaRCCOOR;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
 
-final class CoorXCoorYSRSQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Required]
     public string $CoorX;

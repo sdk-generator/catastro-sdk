@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\ObtenerNumereroQuery;
+use \CatastroSDK\Query\ObtenerNumerero\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ObtenerNumereroApi extends CatastroSDK
 {
     public static function get(
-        ObtenerNumereroQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): mixed {
         return self::call(

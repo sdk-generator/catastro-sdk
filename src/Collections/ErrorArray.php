@@ -6,7 +6,7 @@ namespace CatastroSDK\Collections;
 use \CatastroSDK\DTOs\Error;
 use \TypedArray\TypedCollection;
 
-final class DnprcResponseConsultaDnprcResultLerr extends TypedCollection
+final class ErrorArray extends TypedCollection
 {
     protected Error $type;
 }

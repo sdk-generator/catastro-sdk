@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\ConsultaDnplocQuery;
+use \CatastroSDK\Query\ConsultaDNPLOC\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ConsultaDNPLOCApi extends CatastroSDK
 {
     public static function get(
-        ConsultaDnplocQuery $query,
+        Get $query,
         ?Connector $connector = null,
     ): mixed {
         return self::call(

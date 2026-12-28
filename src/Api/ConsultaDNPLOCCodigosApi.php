@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace CatastroSDK\Api;
 
 use \CatastroSDK\CatastroSDK;
-use \CatastroSDK\Query\ConsultaDnplocCodigosQuery;
+use \CatastroSDK\Query\ConsultaDNPLOCCodigos\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class ConsultaDNPLOCCodigosApi extends CatastroSDK
 {
     public static function get(
-        ?ConsultaDnplocCodigosQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejeroCodigos.svc/json',
     ): mixed {
